@@ -83,3 +83,44 @@ def learning_rate_by_start(table, title, path):
     ax.legend(frameon=False, fontsize=9)
     style(ax)
     save(fig, path)
+
+
+def fan_chart(history, fans, title, units, path, history_from=2005):
+    """History plus 50/80/95% bands, one panel per scenario.
+
+    fans maps a panel title to a table from outlook.fan.
+    """
+    from matplotlib.ticker import FuncFormatter
+
+    color = "#f47230"
+    fig, axes = plt.subplots(1, len(fans), figsize=(4.2 * len(fans), 3.8), sharey=True)
+    past = history.loc[history_from:, "price"]
+    last_year = int(history.index.max())
+    last_price = float(history["price"].iloc[-1])
+
+    low, high = past.min(), past.max()
+    for ax, (name, table) in zip(axes, fans.items()):
+        years = [last_year] + list(table["year"])
+        for level, alpha in ((95, 0.15), (80, 0.25), (50, 0.4)):
+            lo = [last_price] + list(table[f"lo_{level}"])
+            hi = [last_price] + list(table[f"hi_{level}"])
+            ax.fill_between(years, lo, hi, color=color, alpha=alpha, lw=0, label=f"{level}% interval")
+            low = min(low, min(lo))
+            high = max(high, max(hi))
+        ax.plot(years, [last_price] + list(table["median"]), color=color, lw=2, ls="--",
+                label="Median")
+        ax.plot(past.index, past.values, color=TEXT, lw=2, marker="o", ms=3, label="Actual")
+        ax.set_yscale("log")
+        ax.set_title(name, fontsize=10, color=TEXT)
+        ax.set_xlabel("Year")
+        style(ax)
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+
+    axes[0].set_ylim(low * 0.8, high * 1.25)
+    axes[0].set_ylabel(units)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=9, loc="lower center",
+               ncol=len(labels), bbox_to_anchor=(0.5, -0.1))
+    fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=TEXT)
+    save(fig, path)
