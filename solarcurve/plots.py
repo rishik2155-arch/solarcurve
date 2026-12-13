@@ -69,3 +69,17 @@ def coverage_by_horizon(table, title, path, min_origins=5, levels=(50, 80, 95)):
                ncol=len(labels), bbox_to_anchor=(0.5, -0.12))
     fig.suptitle(title, x=0.01, ha="left", fontsize=11, color=TEXT)
     save(fig, path)
+
+
+def learning_rate_by_start(table, title, path):
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    ax.plot(table["start"], table["lr_levels"] * 100, color="#257de0", lw=2, marker="o", ms=4,
+            label="Levels fit")
+    ax.plot(table["start"], table["lr_diff"] * 100, color="#f47230", lw=2, marker="o", ms=4,
+            label="First-difference fit")
+    ax.set_xlabel(f"First year of the sample (last year {table['end'].iloc[0]})")
+    ax.set_ylabel("Learning rate (%)")
+    ax.set_title(title, loc="left", fontsize=11, color=TEXT)
+    ax.legend(frameon=False, fontsize=9)
+    style(ax)
+    save(fig, path)
