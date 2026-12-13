@@ -1,0 +1,6 @@
+Entity,Code,Year,Price,Cumulative
+World,OWID_WRL,2000,10.0,1.0
+World,OWID_WRL,2001,8.0,2.0
+World,OWID_WRL,2002,6.4,
+World,OWID_WRL,2003,5.0,8.0
+Germany,DEU,2000,99.0,5.0
