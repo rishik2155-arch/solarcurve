@@ -25,4 +25,10 @@ Checks on the raw OWID files downloaded on 2026-12-13 (see `data/raw/*.meta.json
 
 ## Battery packs
 
-OWID has no pack price series. BloombergNEF pack prices are proprietary apart from the headline numbers in its press releases. This project therefore uses cell prices for the battery side, which is also what Way et al. (2022) based their battery forecasts on.
+OWID has no pack price series. BloombergNEF pack prices are proprietary apart from the headline numbers in its press releases. This project therefore uses cell prices for the battery side. Way et al. (2022) did the same: their battery forecasts are based on consumer cells, and they note that cell and EV pack prices are now almost identical.
+
+## Battery start year
+
+A fit on yearly changes weights each year by the size of its change in ln Q. From 1992 the first-difference learning rate is only 7.7%, because the 1992-1994 jumps in ln Q (from 0.0001 GWh to 0.05 GWh) dwarf everything after and barely moved the price. Starting later gives 15% (1994), 18% (1995), 21% (1996) and 31% (2000). The levels fit shows the same problem as a strong curve in the residuals.
+
+The battery analysis starts in 1995, the first year after the launch jumps. This is a judgement call and the loader takes a `start` argument to change it. Solar starts in 2001 because capacity data begin in 2000.

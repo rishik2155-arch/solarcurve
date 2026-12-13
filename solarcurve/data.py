@@ -6,6 +6,11 @@ import pandas as pd
 
 RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
+# First year used for batteries. In 1992-1994 cumulative production grows
+# 9 to 13 times a year from almost nothing, and those years dominate a
+# fit on yearly changes (see notes/data.md).
+BATTERY_START = 1995
+
 
 def load_owid(chart, column=None, entity="World", raw_dir=RAW_DIR):
     """Read one cached OWID chart and return a float Series indexed by year.
@@ -38,14 +43,17 @@ def price_and_experience(price, cumulative):
     return df
 
 
-def solar(raw_dir=RAW_DIR):
+def solar(start=None, raw_dir=RAW_DIR):
     """Module price (US$/W) against cumulative installed solar capacity (GW)."""
     price = load_owid("solar-pv-prices", raw_dir=raw_dir)
     capacity = load_owid("installed-solar-pv-capacity", raw_dir=raw_dir)
-    return price_and_experience(price, capacity)
+    df = price_and_experience(price, capacity)
+    if start is not None:
+        df = df.loc[start:]
+    return df
 
 
-def battery(raw_dir=RAW_DIR):
+def battery(start=BATTERY_START, raw_dir=RAW_DIR):
     """Li-ion cell price (US$/kWh) against cumulative cell production (GWh)."""
     price = load_owid("price-of-lithium-ion-battery-cells", raw_dir=raw_dir)
     production = load_owid(
@@ -53,4 +61,7 @@ def battery(raw_dir=RAW_DIR):
         column="Cumulative production of lithium-ion batteries",
         raw_dir=raw_dir,
     )
-    return price_and_experience(price, production)
+    df = price_and_experience(price, production)
+    if start is not None:
+        df = df.loc[start:]
+    return df
