@@ -109,12 +109,12 @@ Share of outcomes inside the interval, expanding window ([solar figure](results/
 
 ### Forecasts to 2035
 
-Fitted on all the data, with three paths ([solar](results/figures/solar_outlook_2035.png), [battery](results/figures/battery_outlook_2035.png), [tables](results/tables/)): Wright with Q growing at its average rate of the last five years (26% a year for solar, 35% for batteries), Wright with half that growth, and Moore.
+Fitted on all the data, with three paths ([solar](results/figures/solar_outlook_2035.png), [battery](results/figures/battery_outlook_2035.png), [tables](results/tables/)): Wright with Q growing at its average rate of the last five years (26% a year for solar, 35% for batteries), Wright with half that growth, and Moore. For solar the first step uses the end-2025 capacity OWID already reports (Q up 24% in 2025).
 
 | | 2030 median | 2035 median | 2035, 80% interval |
 |---|---|---|---|
-| Solar, Wright, Q +26%/yr | $0.063/W | $0.033/W | $0.012 to $0.088 |
-| Solar, Wright, Q +13%/yr | $0.087/W | $0.063/W | $0.025 to $0.157 |
+| Solar, Wright, Q +26%/yr | $0.063/W | $0.033/W | $0.012 to $0.087 |
+| Solar, Wright, Q +13%/yr | $0.081/W | $0.059/W | $0.024 to $0.147 |
 | Solar, Moore | $0.053/W | $0.023/W | $0.007 to $0.073 |
 | Battery cells, Wright, Q +35%/yr | $46/kWh | $30/kWh | $14 to $64 |
 | Battery cells, Wright, Q +17%/yr | $60/kWh | $48/kWh | $24 to $99 |

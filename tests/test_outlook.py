@@ -39,3 +39,11 @@ def test_fan_spread_grows():
 def test_unknown_model():
     with pytest.raises(ValueError):
         fan(sample(), "gompertz", 2030)
+
+
+def test_known_steps_used_first():
+    df = sample()
+    plain = fan(df, "wright", 2027, growth=0.25)
+    known = fan(df, "wright", 2027, growth=0.25, known_dlnq=[0.5])
+    # a larger known first step gives a lower first-year median
+    assert known["median"].iloc[0] < plain["median"].iloc[0]

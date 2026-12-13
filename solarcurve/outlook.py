@@ -14,11 +14,12 @@ def recent_growth(df, years=5):
     return float(np.mean(np.diff(np.log(df["experience"].to_numpy()))[-years:]))
 
 
-def fan(df, model, end_year, growth=None, rho=RHO, levels=LEVELS):
+def fan(df, model, end_year, growth=None, known_dlnq=(), rho=RHO, levels=LEVELS):
     """Median and interval bounds in price units for each future year.
 
-    model is "wright" or "moore". For Wright, growth is the assumed yearly
-    change in ln Q. The fit uses every year in df.
+    model is "wright" or "moore". For Wright, known_dlnq holds changes in
+    ln Q that are already observed for the first forecast years, and growth
+    is the assumed yearly change after that. The fit uses every year in df.
     """
     last_year = int(df.index.max())
     ln_c_last = np.log(df["price"].iloc[-1])
@@ -32,7 +33,8 @@ def fan(df, model, end_year, growth=None, rho=RHO, levels=LEVELS):
 
     for tau in range(1, end_year - last_year + 1):
         if model == "wright":
-            mean, sd, dof = wright_forecast(fit, ln_c_last, np.full(tau, growth), rho)
+            path = list(known_dlnq[:tau]) + [growth] * max(0, tau - len(known_dlnq))
+            mean, sd, dof = wright_forecast(fit, ln_c_last, np.array(path), rho)
         else:
             mean, sd, dof = moore_forecast(fit, ln_c_last, tau, rho)
         row = {"year": last_year + tau, "median": np.exp(mean)}
