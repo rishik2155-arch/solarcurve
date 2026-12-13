@@ -66,3 +66,24 @@ def fit_wright_diff(price, experience):
         "m": m,
         "past_x": X,
     }
+
+
+def fit_moore(price):
+    """Fit Moore's law as a random walk with drift (Farmer & Lafond 2016).
+
+    dlnC_t = mu + n_t. mu is the mean yearly change in log price and K is
+    its standard deviation with m - 1 degrees of freedom.
+    """
+    Y = np.diff(np.log(np.asarray(price, dtype=float)))
+    m = len(Y)
+    if m < 2:
+        raise ValueError("need at least 3 years")
+
+    mu = np.mean(Y)
+    K = np.std(Y, ddof=1)
+    return {
+        "mu": mu,
+        "annual_change": np.exp(mu) - 1.0,
+        "K": K,
+        "m": m,
+    }
