@@ -39,3 +39,30 @@ def fit_wright_levels(price, experience):
         "sigma": sigma,
         "n": n,
     }
+
+
+def fit_wright_diff(price, experience):
+    """Fit Wright's law in first differences (Lafond et al. 2018).
+
+    dlnC_t = -b dlnQ_t + eta_t, fitted by least squares through the origin:
+    b = -sum(X Y) / sum(X^2), with Y = dlnC and X = dlnQ.
+    sigma is the standard deviation of eta with m - 1 degrees of freedom,
+    where m is the number of yearly changes.
+    """
+    Y = np.diff(np.log(np.asarray(price, dtype=float)))
+    X = np.diff(np.log(np.asarray(experience, dtype=float)))
+    m = len(Y)
+    if m < 2:
+        raise ValueError("need at least 3 years")
+
+    b = -np.sum(X * Y) / np.sum(X**2)
+    resid = Y + b * X
+    sigma = np.sqrt(np.sum(resid**2) / (m - 1))
+
+    return {
+        "b": b,
+        "learning_rate": learning_rate(b),
+        "sigma": sigma,
+        "m": m,
+        "past_x": X,
+    }
